@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: odfab-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false          # Lo pones manualmente en el dashboard de Render
+      - key: DATABASE_URL
+        sync: false          # URL de Supabase — lo pones manualmente
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    autoDeploy: true         # Se re-despliega solo cuando haces git push
